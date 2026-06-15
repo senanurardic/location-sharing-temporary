@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    background-color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* SMARTPHONE MOCKUP FRAME CONTAINER */
+#container {
+    position: relative;
+    width: 375px;
+    height: 712px;
+    border: 12px solid #1a1a1a;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    background-color: #f5f5f5;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* ===== iOS STYLE SYSTEM STATUS BAR ===== */
+.experimental-status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px 0 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000000;
+    z-index: 10;
+    pointer-events: none;
+    border-bottom: 0.5px solid rgba(0,0,0,0.05);
+}
+
+/* ===== INDEPENDENT MANIPULATION GAUGE ACCENTS ===== */
+.status-badge-temporary {
+    position: absolute;
+    top: 60px;
+    left: 16px;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1.5px solid #4cd964; 
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    max-width: 280px;
+    pointer-events: none;
+}
+
+.badge-icon {
+    font-size: 22px;
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-title {
+    font-size: 14px;
+    color: #1a1a1a;
+    font-weight: 700;
+    transition: color 0.4s ease;
+}
+
+.badge-subtitle {
+    font-size: 11px;
+    color: #555555;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+/* ===== SYSTEM CORE RENDERING MARKS ===== */
+.marker-cluster {
+    display: flex;
+    flex-direction: row; 
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    z-index: 5;
+}
+
+.agent-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: auto;
+}
+
+/* ===== INTERACTIVE MAP ELEMENT DOTS SETUP ===== */
+.google-maps-dot-container {
+    position: relative;
+    width: 66px;   
+    height: 36px;  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.google-maps-core {
+    width: 23px;  
+    height: 23px; 
+    background-color: #1a73e8; 
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    position: absolute;
+    z-index: 2;
+}
+
+.google-maps-pulse {
+    width: 58px;   
+    height: 58px;  
+    background-color: rgba(26, 115, 232, 0.25);
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    transform: scale(0.35);
+    animation: googleMapsBreath 2.2s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes googleMapsBreath {
+    0% {
+        transform: scale(0.35);
+        opacity: 0.1;
+    }
+    50% {
+        transform: scale(1.0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(0.35);
+        opacity: 0.1;
+    }
+}
