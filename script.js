@@ -33,7 +33,7 @@ map.on('style.load', () => {
 // CLEAN EXPERIMENTAL COORDINATE NODES
 // ============================
 const positions = {
-    userNode: [9.2123, 45.4824] // Me (Blue Pulse Core)
+    userNode: [9.2123, 45.4824] 
 };
 
 // ============================
@@ -74,16 +74,12 @@ function startExperimentalTimer(timestamp) {
     
     const elapsedSeconds = (timestamp - timerStartTime) / 1000;
 
-    // Trigger alteration exactly at 30 seconds mark
     if (elapsedSeconds >= 30 && !textChanged) {
         const titleEl = document.getElementById("countdown-title");
         if (titleEl) {
             titleEl.textContent = "44 min left";
-            
-            // Visual feedback anchoring pulse flash
             titleEl.style.color = "#4cd964"; 
             setTimeout(() => { titleEl.style.color = "#1a1a1a"; }, 500);
-            
             textChanged = true; 
         }
     }
@@ -95,14 +91,10 @@ function startExperimentalTimer(timestamp) {
 // INIT EXPERIMENT SCENE
 // ============================
 function runEngine() {
-    // Render environmental active nodes
     new maplibregl.Marker({ element: createUserMarker(), anchor: "center" }).setLngLat(positions.userNode).addTo(map);
-
-    // Bootstrap timing verification loop
     requestAnimationFrame(startExperimentalTimer);
 }
 
-// Async Load Guard Benchmarks
 if (map.loaded()) {
     runEngine();
 } else {
